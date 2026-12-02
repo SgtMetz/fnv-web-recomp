@@ -7,15 +7,14 @@
 <link rel="icon" type="image/png" href="icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>New Vegas Web</title>
-<meta name="description" content="Play your own copy of Fallout: New Vegas in a web browser. The game is recompiled to WebAssembly and runs on WebGPU, with saves and chat.">
+<meta name="description" content="Play your own copy of Fallout: New Vegas in a web browser. The game is recompiled to WebAssembly and runs on WebGPU, with saves.">
 <!-- where "Report a problem" sends reports (web/recomp/report.js); the development server keeps them in out/reports -->
 <meta name="fnv-report" content="/report">
 <script src="report.js"></script>
 <!-- checks the device can run the game, and estimates the load time (web/recomp/precheck.js) -->
 <script src="precheck.js"></script>
-<!-- the players' chat under the game (web/recomp/chat.js): the WebSocket of a chat room; empty, no chat -->
+<!-- the chat server's WebSocket; the players' chat (web/recomp/chat.js) is off, but the play-activity ping still finds its host here -->
 <meta name="fnv-chat" content="">
-<script src="chat.js"></script>
 <style>
   :root { color-scheme: dark; --bg: #0d0d0d; --fg: #d8d2c4; --dim: #8a8478; --accent: #e0a040; }
   body { margin: 0; background: var(--bg); color: var(--fg); font: 13px/1.45 system-ui, sans-serif; }
@@ -146,7 +145,6 @@ if (/*FNV_DEV*/true || new URLSearchParams(location.search).has('debug')) docume
     <span id="autoQState"></span>
     <span id="savesMsg"></span>
   </div>
-  <section id="chat" aria-label="Chat with other players"></section>
   <section id="about" aria-label="About this page">
     <p>This page runs <i>Fallout: New Vegas</i> from your own copy of the game: the game's program is recompiled to
       WebAssembly and drawn with WebGPU. It contains no game files, so you link the folder of your installed copy and the
